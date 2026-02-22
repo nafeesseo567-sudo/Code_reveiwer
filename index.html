@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careem Pre-PR Code Auditor | Staff Engineer Review</title>
+  <meta name="description" content="AI-powered pre-PR architectural code audit tool for scalable distributed systems. Enforces SOLID, concurrency safety, and production readiness." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+            <path d="M20 10L28 15V25L20 30L12 25V15L20 10Z" fill="url(#logoGrad)" opacity="0.3"/>
+            <path d="M16 20L19 23L25 17" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF6B35"/>
+                <stop offset="1" stop-color="#F7C59F"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-brand">Careem</span>
+          <span class="logo-subtitle">Pre-PR Code Auditor</span>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-role">Staff Engineer AI</span>
+        <span class="badge badge-env">Production Guard</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main-container">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        Strategic Architectural Auditor — Not a Linter
+      </div>
+      <h1 class="hero-title">
+        Pre-PR <span class="gradient-text">Smart Code Audit</span><br/>at Scale
+      </h1>
+      <p class="hero-desc">
+        Audit for scalability, architectural integrity, concurrency safety,<br/>
+        SOLID compliance &amp; production readiness — before code reaches human review.
+      </p>
+      <div class="dimension-chips">
+        <span class="chip chip-red">Resource &amp; Memory Safety</span>
+        <span class="chip chip-orange">Architectural Integrity</span>
+        <span class="chip chip-yellow">Concurrency &amp; Thread Safety</span>
+        <span class="chip chip-blue">Extensibility</span>
+        <span class="chip chip-green">Production Readiness</span>
+      </div>
+    </section>
+
+    <!-- Input Panel -->
+    <section class="input-section" id="input-section">
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <h2 class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Paste Code for Audit
+            </h2>
+          </div>
+          <div class="panel-controls">
+            <select id="language-select" class="lang-select">
+              <option value="auto">Auto Detect</option>
+              <option value="java">Java</option>
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript / TypeScript</option>
+              <option value="kotlin">Kotlin</option>
+              <option value="go">Go</option>
+              <option value="csharp">C#</option>
+              <option value="php">PHP</option>
+              <option value="ruby">Ruby</option>
+              <option value="cpp">C++</option>
+            </select>
+            <button class="btn-ghost" id="load-sample-btn" title="Load sample code with issues">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              Sample
+            </button>
+            <button class="btn-ghost" id="clear-btn" title="Clear editor">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Context inputs -->
+        <div class="context-row">
+          <div class="context-field">
+            <label for="context-service">Service / Module Name</label>
+            <input type="text" id="context-service" placeholder="e.g. RideMatchingService, PaymentGateway" />
+          </div>
+          <div class="context-field">
+            <label for="context-scale">Expected TPS</label>
+            <input type="text" id="context-scale" placeholder="e.g. 50,000 TPS" />
+          </div>
+          <div class="context-field">
+            <label for="context-tech">Stack</label>
+            <input type="text" id="context-tech" placeholder="e.g. Spring Boot + Kafka + Redis" />
+          </div>
+        </div>
+
+        <!-- Gemini AI Row -->
+        <div class="gemini-row" id="gemini-row">
+          <div class="gemini-row-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span class="gemini-label">AI Analysis <span class="gemini-badge">✨ Gemini</span></span>
+          </div>
+          <div class="gemini-row-right">
+            <input type="password" id="gemini-key-input" class="gemini-key-input" placeholder="Gemini API key (pre-configured)" />
+            <button class="btn-ghost gemini-save-btn" id="gemini-save-btn" onclick="
+              const k = document.getElementById('gemini-key-input').value.trim();
+              if(k){ saveGeminiKey(k); this.textContent='Saved ✓'; setTimeout(()=>this.textContent='Save Key',1500); }
+            ">Save Key</button>
+            <label class="gemini-toggle" title="Enable/Disable AI analysis">
+              <input type="checkbox" id="gemini-toggle" checked />
+              <span class="gemini-slider"></span>
+            </label>
+            <span class="gemini-toggle-label" id="gemini-toggle-label">AI ON</span>
+          </div>
+        </div>
+
+        <!-- Code Editor -->
+        <div class="editor-wrapper">
+          <div class="editor-gutter" id="editor-gutter"></div>
+          <textarea
+            id="code-input"
+            class="code-editor"
+            placeholder="// Paste your code here — classes, services, repositories, controllers...
+// The auditor analyzes across all 5 architectural dimensions.
+// For best results: paste a complete class or service file."
+            spellcheck="false"
+            autocorrect="off"
+            autocapitalize="off"
+          ></textarea>
+        </div>
+
+        <!-- Audit options -->
+        <div class="audit-options">
+          <label class="option-check">
+            <input type="checkbox" id="opt-resource" checked />
+            <span class="check-box"></span>
+            Resource &amp; Memory
+          </label>
+          <label class="option-check">
+            <input type="checkbox" id="opt-arch" checked />
+            <span class="check-box"></span>
+            Architectural Integrity
+          </label>
+          <label class="option-check">
+            <input type="checkbox" id="opt-concurrency" checked />
+            <span class="check-box"></span>
+            Concurrency Safety
+          </label>
+          <label class="option-check">
+            <input type="checkbox" id="opt-extensibility" checked />
+            <span class="check-box"></span>
+            Extensibility
+          </label>
+          <label class="option-check">
+            <input type="checkbox" id="opt-production" checked />
+            <span class="check-box"></span>
+            Production Readiness
+          </label>
+        </div>
+
+        <div class="input-actions">
+          <button class="btn-primary" id="audit-btn" onclick="runAudit()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            Run Full Audit
+          </button>
+          <span class="input-hint">Ctrl+Enter</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <div class="audit-loading" id="audit-loading" style="display:none">
+      <div class="loading-card">
+        <div class="loading-spinner"></div>
+        <div class="loading-steps">
+          <div class="loading-step" id="ls-1">
+            <span class="ls-icon pending">●</span>
+            <span>Step 1 — Architectural Scan</span>
+            <span class="ls-tag">TASK_LIST.md</span>
+          </div>
+          <div class="loading-step" id="ls-2">
+            <span class="ls-icon pending">●</span>
+            <span>Step 2 — Structural Analysis</span>
+            <span class="ls-tag">ARCHITECTURE_SUMMARY.md</span>
+          </div>
+          <div class="loading-step" id="ls-3">
+            <span class="ls-icon pending">●</span>
+            <span>Step 3 — Refactor Proposal</span>
+            <span class="ls-tag">BEFORE / AFTER diff</span>
+          </div>
+          <div class="loading-step" id="ls-4">
+            <span class="ls-icon pending">●</span>
+            <span>Step 4 — Final Report</span>
+            <span class="ls-tag">Staff Engineer Output</span>
+          </div>
+          <div class="loading-step gemini-step" id="ls-5" style="display:none">
+            <span class="ls-icon pending">●</span>
+            <span>Step 5 — AI Deep Scan</span>
+            <span class="ls-tag ls-tag-ai">✨ Gemini</span>
+          </div>
+        </div>
+        <div id="gemini-loading-msg" class="gemini-loading-msg" style="display:none">Asking Gemini AI to review your code…</div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <section class="results-section" id="results-section" style="display:none">
+
+      <!-- Score bar -->
+      <div class="score-bar" id="score-bar">
+        <div class="score-main">
+          <div class="score-circle-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52" />
+              <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="score-inner">
+              <span class="score-num" id="score-num">—</span>
+              <span class="score-denom">/10</span>
+            </div>
+          </div>
+          <div class="score-labels">
+            <h3 class="score-title">Maintainability Score</h3>
+            <p class="score-subtitle" id="score-label">—</p>
+          </div>
+        </div>
+        <div class="score-stats" id="score-stats">
+          <!-- filled by JS -->
+        </div>
+        <div class="score-actions">
+          <button class="btn-secondary" id="export-md-btn" onclick="exportMarkdown()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Export .md
+          </button>
+          <button class="btn-secondary" id="copy-report-btn" onclick="copyReport()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Copy Report
+          </button>
+          <button class="btn-ghost" onclick="resetAudit()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.51"></path></svg>
+            New Audit
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="tasklist" onclick="switchTab('tasklist')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          TASK_LIST
+          <span class="tab-count" id="tc-tasklist">0</span>
+        </button>
+        <button class="tab-btn" data-tab="architecture" onclick="switchTab('architecture')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          ARCHITECTURE_SUMMARY
+        </button>
+        <button class="tab-btn" data-tab="refactor" onclick="switchTab('refactor')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg>
+          BEFORE / AFTER
+        </button>
+        <button class="tab-btn" data-tab="finalreport" onclick="switchTab('finalreport')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          FINAL REPORT
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="tab-tasklist">
+        <div id="tasklist-output"></div>
+      </div>
+      <div class="tab-content hidden" id="tab-architecture">
+        <div id="architecture-output"></div>
+      </div>
+      <div class="tab-content hidden" id="tab-refactor">
+        <div id="refactor-output"></div>
+      </div>
+      <div class="tab-content hidden" id="tab-finalreport">
+        <div id="finalreport-output"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Careem Pre-PR Code Auditor &mdash; Strategic Architectural Review &mdash; Staff Engineer AI</p>
+    <p class="footer-note">Think at scale. Millions of rides/day. High concurrency. Microservices.</p>
+  </footer>
+
+  <script src="auditor.js"></script>
+  <script src="gemini.js"></script>
+  <script src="report.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
